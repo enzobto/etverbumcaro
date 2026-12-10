@@ -277,7 +277,7 @@ font[face="Georgia"] { font-family:"Cormorant Garamond",Georgia,serif; }
 
 /* Harmonisation finale */
 #contenu .map-explanation, #contenu .map-explanation :is(p,ul,li,a), #contenu .cate-intro {color:#000!important;font-weight:700!important;}
-.hub-formation .hub-card:is([href="instituts.html"],[href="prieres.html"]) img {width:100%;height:clamp(190px,25vw,280px);object-fit:cover;padding:0;object-position:center;}
+.hub-formation .hub-card:is([href="instituts.html"],[href="prieres.html"],[href="textes.html"]) img {width:100%;height:clamp(190px,25vw,280px);object-fit:cover;padding:0;object-position:center;}
 .hub-formation .hub-card svg,.hub-formation .hub-card img {height:clamp(190px,25vw,280px);background:var(--paper-light);box-sizing:border-box;}
 #contenu .gregorian-grid > div:first-child img,#contenu .gregorian-grid > div:last-child img {width:100%;max-width:180px;height:180px;object-fit:contain;margin:auto;}
 
