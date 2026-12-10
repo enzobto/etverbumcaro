@@ -1,0 +1,44 @@
+ET VERBUM CARO — REFONTE CLASSIQUE
+====================================
+
+Cette archive contient une version modernisée du site statique, construite à partir
+des fichiers fournis dans l'archive d'origine.
+
+CE QUI A ÉTÉ CONSERVÉ
+- Les 11 pages HTML existantes et leurs noms de fichiers.
+- Les textes et les liens internes des pages.
+- Les images, polices, documents et autres ressources présents dans le dossier assets.
+- La carte OpenStreetMap/uMap sur les pages où elle était déjà intégrée.
+- Le fichier CNAME pour le nom de domaine personnalisé.
+- L'hébergement statique : aucune base de données ni aucun serveur n'est nécessaire.
+
+CE QUI A ÉTÉ MODERNISÉ
+- Une identité visuelle commune : ivoire, bordeaux et touches dorées.
+- Une typographie classique et plus lisible.
+- Un en-tête et un menu cohérents sur toutes les pages.
+- Des sous-menus Formation et Liturgie.
+- Un menu mobile qui s'ouvre et se ferme.
+- Un pied de page commun.
+- Une feuille de style commune : assets/css/classic.css.
+
+TESTER LE SITE AVANT PUBLICATION
+1. Décompressez l'archive.
+2. Ouvrez index.html dans un navigateur.
+3. Naviguez entre les pages et vérifiez les liens, images et carte.
+4. Une connexion Internet est nécessaire pour les polices Google Fonts et la carte.
+
+PUBLIER SUR GITHUB PAGES
+1. Téléchargez une copie de sauvegarde de votre dépôt actuel.
+2. Décompressez cette archive.
+3. Remplacez les fichiers du dépôt par ceux de cette archive (en conservant le dossier
+   .git local de votre dépôt si vous travaillez avec Git en local).
+4. Vérifiez que le fichier CNAME est toujours à la racine.
+5. Envoyez les changements sur GitHub comme d'habitude.
+
+IMPORTANT
+- Cette archive ne modifie pas votre site en ligne.
+- Vérifiez soigneusement les pages avant de remplacer la version publiée.
+- Les anciennes feuilles de style et bibliothèques sont conservées dans assets, mais
+  les pages utilisent désormais assets/css/classic.css.
+- Le design utilise Google Fonts en ligne ; si vous préférez ne dépendre d'aucun service
+  externe pour les polices, on pourra ensuite configurer des polices locales.

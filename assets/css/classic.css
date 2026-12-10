@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+:root {
+  --paper: #f7f4ed;
+  --paper-light: #fffdf8;
+  --ink: #292720;
+  --muted: #716b60;
+  --wine: #6f2735;
+  --wine-dark: #4b1b26;
+  --gold: #b69a63;
+  --line: #e4dccd;
+  --shadow: 0 18px 48px rgba(48, 36, 24, .10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 0; color: var(--ink); background: var(--paper);
+  font-family: "Source Sans 3", Georgia, sans-serif; font-size: 17px; line-height: 1.7;
+}
+a { color: var(--wine); text-underline-offset: 3px; }
+a:hover { color: var(--wine-dark); }
+img, iframe, video { max-width: 100%; }
+img { height: auto; }
+.skip-link { position:absolute; left:-9999px; top:0; z-index:1000; padding:10px 14px; background:white; }
+.skip-link:focus { left:12px; top:12px; }
+.site-header { position:relative; z-index:20; background:var(--paper-light); border-bottom:1px solid var(--line); }
+.topline {
+  max-width: 1200px; min-height: 112px; margin:auto; padding:20px 28px;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.brand { display:inline-flex; align-items:center; gap:13px; color:var(--wine-dark); text-decoration:none; }
+.brand-mark { color:var(--gold); font-size:2rem; line-height:1; }
+.brand-name { font:600 2.15rem/1 "Cormorant Garamond", Georgia, serif; letter-spacing:.025em; }
+.brand-motto { margin:0; color:var(--muted); font:italic 1.2rem "Cormorant Garamond", Georgia, serif; }
+.brand-motto span { color:var(--wine); white-space:nowrap; }
+.main-nav { background:var(--wine-dark); color:#fffaf1; }
+.nav-links {
+  list-style:none; margin:0 auto; padding:0 18px; max-width:1200px; min-height:57px;
+  display:flex; justify-content:center; align-items:stretch;
+}
+.nav-links > li { position:relative; display:flex; }
+.nav-links a {
+  display:flex; align-items:center; gap:7px; padding:15px 16px;
+  color:#fffaf1; text-decoration:none; font-size:.94rem; font-weight:600; line-height:1.4;
+  transition:background .18s ease,color .18s ease;
+}
+.nav-links > li > a:hover, .nav-links > li > a:focus-visible,
+.nav-links > li > a.current, .nav-links > li.parent-current > a {
+  background:rgba(255,255,255,.12); color:#f0d9a8;
+}
+.chevron { color:#d7bd8a; font-size:1.1rem; }
+.submenu {
+  display:none; position:absolute; top:100%; left:0; min-width:220px; margin:0; padding:7px 0;
+  list-style:none; background:var(--paper-light); color:var(--ink);
+  border:1px solid var(--line); box-shadow:var(--shadow);
+}
+.submenu a { padding:10px 16px; color:var(--ink); font-weight:500; }
+.submenu a:hover, .submenu a:focus-visible, .submenu a.current { background:var(--paper); color:var(--wine); }
+.has-submenu:hover .submenu, .has-submenu:focus-within .submenu { display:block; }
+.menu-toggle { display:none; }
+
+/* Accueil : grande bannière */
+#head:not(.secondary) {
+  min-height:330px; margin:0; padding:62px 22px;
+  display:grid; place-items:center; text-align:center; color:#fffaf1;
+  background:linear-gradient(rgba(38,24,22,.72),rgba(38,24,22,.76)),
+    radial-gradient(ellipse at center,#8b5a43 0%,#482b2c 58%,#241d1c 100%);
+  border-bottom:4px solid var(--gold);
+}
+#head .container { width:100%; max-width:1000px; padding:0 15px; }
+#head h1 { margin:0; color:#fffaf1; font:500 clamp(2.6rem,6vw,4.7rem)/1.08 "Cormorant Garamond",Georgia,serif; }
+#head h1 p { margin:0; }
+#head h1 font:first-child { font:inherit; }
+#head h1 font:last-child { display:block; margin-top:16px; color:#d8c49b; font:italic 1.3rem "Cormorant Garamond",Georgia,serif; }
+#head h1:after { content:"✦"; display:block; margin-top:20px; color:var(--gold); font-size:1.1rem; }
+
+/* Zone de contenu partagée */
+#contenu { min-height:45vh; }
+#contenu > .container {
+  width:100%; max-width:1120px; margin:0 auto; padding:40px 28px 66px;
+}
+#contenu > .container.text-center { max-width:1120px; }
+#contenu .row { margin-left:0; margin-right:0; }
+#contenu .maincontent { width:100%; }
+.breadcrumb {
+  margin:0 0 28px; padding:0 0 12px; background:transparent; border:0;
+  border-bottom:1px solid var(--line); border-radius:0; color:var(--muted);
+  font-size:.88rem;
+}
+.breadcrumb a { color:var(--wine); text-decoration:none; }
+.breadcrumb > .active { color:var(--muted); }
+.page-header { margin:0 0 28px; padding:0 0 20px; border-bottom:1px solid var(--line); }
+.page-title, h1.page-title {
+  margin:0; color:var(--wine-dark); text-align:center;
+  font:600 clamp(2.2rem,4vw,3.2rem)/1.12 "Cormorant Garamond",Georgia,serif;
+}
+h1,h2,h3,h4,h5 {
+  color:var(--wine-dark); font-family:"Cormorant Garamond",Georgia,serif;
+  line-height:1.2;
+}
+h2 { font-size:2rem; }
+h3 { font-size:1.65rem; }
+h4 { font-size:1.35rem; }
+p { margin:0 0 1.15em; }
+p[align="justify"] { text-align:justify; }
+p[align="center"], h1 p { text-align:center; }
+font[face="Georgia"] { font-family:"Cormorant Garamond",Georgia,serif; }
+.maincontent, #contenu .container { color:var(--ink); }
+#contenu .container > .row { display:block; }
+#contenu .container > .row > [class*="col-"] { float:none; width:100%; }
+#contenu .container img { max-width:100%; }
+#contenu iframe { max-width:100%; }
+#contenu .jumbotron, #contenu .well, #contenu .panel {
+  background:var(--paper-light); border:1px solid var(--line); border-radius:2px;
+  box-shadow:0 8px 26px rgba(48,36,24,.06); color:var(--ink);
+}
+#contenu .jumbotron { padding:28px 32px; }
+#contenu .jumbotron h4 { line-height:1.6; }
+#contenu .panel-heading { background:#eee7da; border-color:var(--line); color:var(--wine-dark); }
+#contenu .panel-body { background:var(--paper-light); }
+#contenu .btn, #contenu button, #contenu input[type="submit"] {
+  border-radius:2px; border:1px solid var(--wine); background:var(--wine); color:#fffaf1;
+}
+#contenu .btn:hover, #contenu button:hover { background:var(--wine-dark); }
+#contenu table { width:100%; border-collapse:collapse; }
+#contenu th, #contenu td { padding:10px 12px; border:1px solid var(--line); }
+#contenu th { background:#eee7da; color:var(--wine-dark); }
+#contenu blockquote { border-left:3px solid var(--gold); color:#51483e; }
+#contenu hr { border:0; border-top:1px solid var(--line); margin:28px 0; }
+#contenu ul, #contenu ol { padding-left:1.5em; }
+#contenu li { margin-bottom:.35em; }
+#contenu .map, #contenu iframe[src*="umap"], #contenu iframe[src*="openstreetmap"] {
+  width:100%; min-height:440px; border:1px solid var(--line);
+}
+#contenu .container .container { max-width:100%; padding-left:0; padding-right:0; }
+#contenu .text-center { text-align:center; }
+
+/* Pied de page */
+.site-footer { background:#292522; color:#f5efe4; }
+.footer-inner {
+  max-width:1120px; margin:auto; padding:40px 28px 34px;
+  display:flex; justify-content:space-between; gap:35px;
+}
+.eyebrow {
+  display:block; color:var(--gold); text-transform:uppercase;
+  letter-spacing:.18em; font-size:.72rem; font-weight:700;
+}
+.footer-contact a {
+  display:inline-block; margin-top:8px; color:#fffaf1;
+  text-decoration-color:var(--gold); text-underline-offset:4px;
+}
+.footer-info nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
+.footer-info nav a { color:#fffaf1; text-decoration:none; }
+.footer-info nav a:hover { color:#e4c990; }
+.footer-info nav span { color:var(--gold); }
+.copyright {
+  padding:15px 20px; text-align:center; border-top:1px solid rgba(255,255,255,.12);
+  color:#bdb5a8; font-size:.82rem;
+}
+:focus-visible { outline:2px solid #d5b779; outline-offset:3px; }
+
+@media (max-width:900px) {
+  .topline { min-height:100px; }
+  .nav-links { flex-wrap:wrap; }
+  .nav-links a { padding:13px 10px; font-size:.88rem; }
+}
+@media (max-width:640px) {
+  body { font-size:16px; }
+  .topline { min-height:0; padding:20px 16px; flex-direction:column; justify-content:center; gap:8px; text-align:center; }
+  .brand-name { font-size:1.85rem; }
+  .brand-motto { font-size:1.05rem; }
+  .main-nav { padding:0 16px 12px; }
+  .menu-toggle {
+    display:flex; align-items:center; gap:9px; width:100%; padding:13px 4px;
+    border:0; color:#fffaf1; background:transparent;
+    font:600 1rem "Source Sans 3",sans-serif; text-align:left; cursor:pointer;
+  }
+  .nav-links { display:none; padding:0; min-height:0; flex-direction:column; align-items:stretch; }
+  .nav-links.is-open { display:flex; }
+  .nav-links > li { display:block; }
+  .nav-links a { padding:10px 12px; }
+  .submenu {
+    display:block; position:static; min-width:0; padding:0 0 5px 15px;
+    background:rgba(255,255,255,.06); color:#fffaf1; border:0; box-shadow:none;
+  }
+  .submenu a { color:#f4e9d8; padding:8px 12px; }
+  #head:not(.secondary) { min-height:280px; padding:52px 18px; }
+  #head h1 { font-size:clamp(2.25rem,11vw,3.5rem); }
+  #contenu > .container { padding:28px 16px 48px; }
+  #contenu .jumbotron { padding:20px 17px; }
+  #contenu iframe[src*="umap"], #contenu iframe[src*="openstreetmap"] { min-height:360px; }
+  .footer-inner { flex-direction:column; padding:32px 20px; gap:24px; }
+}
+
+.brand-mark img { display: block; width: 38px; height: 45px; object-fit: contain; }
+
+/* Bandeau photographique de l’accueil */
+#head.photo-hero:not(.secondary) {position:relative;display:flex;align-items:flex-start;justify-content:flex-start;text-align:left;min-height:clamp(340px,42vw,650px);padding:clamp(24px,4vw,65px);background:linear-gradient(125deg,rgba(30,20,17,.76),transparent 65%),linear-gradient(0deg,rgba(25,18,15,.55),transparent 30%),url("https://nwilatin.org/img/galleries/hammond/img_2599.jpg") center 20% / cover no-repeat;background-color:#382522;}
+#head.photo-hero h1 {font-size:clamp(1.9rem,3.8vw,3.8rem);text-shadow:0 2px 8px #30201a;}
+#head.photo-hero h1:after {content:none;}
+#head.photo-hero .hero-copy p {font:italic 1.35rem "Cormorant Garamond",Georgia,serif;color:#f0d9a8;margin:8px 0;}
+.photo-credit {position:absolute;bottom:10px;right:16px;left:16px;text-align:right;font-size:.75rem;color:#fffaf1;text-shadow:0 1px 4px #000;}
+.photo-credit a {color:inherit;text-decoration:underline;}
+@media(max-width:640px) {#head.photo-hero:not(.secondary) {min-height:390px;background-position:center,center,center 20%;padding:22px 18px;} .photo-credit {font-size:.68rem;}}
+
+/* Disposition du catéchisme */
+#contenu .cate-layout {display:grid;align-items:center;gap:26px;margin-top:24px;}
+#contenu .cate-video {grid-template-columns:minmax(0, 300px) minmax(0,1fr);}
+#contenu .cate-books {grid-template-columns:minmax(0, 180px) minmax(0,1fr) minmax(0,180px);}
+#contenu .cate-image {text-align:center;min-width:0;}
+#contenu .cate-image img {display:block;margin:auto;max-width:100%;height:auto;}
+#contenu .cate-video img {width:300px;}
+#contenu .cate-books img {width:auto;height:220px;object-fit:contain;}
+#contenu .cate-text {min-width:0;}
+#contenu .cate-text p {margin:0;}
+@media(max-width:760px){#contenu .cate-layout {grid-template-columns:minmax(0,1fr);gap:20px;} #contenu .cate-books img {height:220px;} }
+
+/* Textes pontificaux : navigation de troisième niveau et sommaire */
+.pontifical-subparent {position:relative;}
+.pontifical-subparent > a::after {content:"›";margin-left:auto;}
+.pontifical-submenu {display:none;position:absolute;left:100%;top:0;width:min(340px,38vw);list-style:none;margin:0;padding:7px 0;background:var(--paper-light);border:1px solid var(--line);box-shadow:var(--shadow);}
+.pontifical-subparent:hover > .pontifical-submenu,.pontifical-subparent:focus-within > .pontifical-submenu {display:block;}
+.pontifical-index {margin-top:32px;}
+.pontifical-entry {padding:20px 24px;border:1px solid var(--line);background:var(--paper-light);margin:14px 0;}
+.pontifical-entry h3 {margin:0 0 10px;}
+.pontifical-entry h3 a {text-decoration:none;}
+.pontifical-entry p {text-align:left;}
+.pontifical-read,.pontifical-back {font-weight:600;display:inline-block;margin-top:8px;}
+.pontifical-page .jumbotron h4 {font-weight:400;color:var(--ink);}
+@media(max-width:900px){.pontifical-submenu {position:static;width:auto;box-shadow:none;border:0;border-left:2px solid var(--gold);margin-left:12px;}}
+@media(max-width:640px){.pontifical-submenu {display:block;background:transparent;}.pontifical-submenu a {font-size:.85rem;}.pontifical-entry {padding:16px;}}
+
+/* En-tête unifié : identité et navigation sur une seule ligne */
+.site-header {background:var(--paper-light);}
+.site-header .main-nav {max-width:1600px;margin:auto;padding:0 24px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--paper-light);color:var(--wine-dark);}
+.site-header .brand {flex-shrink:0;gap:10px;white-space:nowrap;}
+.site-header .brand-name {font-size:clamp(1.65rem,2.4vw,2.15rem);}
+.site-header .brand-mark img {width:34px;height:40px;}
+.site-header .nav-links {margin:0;padding:0;min-height:76px;max-width:none;flex-wrap:nowrap;}
+.site-header .nav-links > li > a {color:var(--wine-dark);padding:15px 12px;white-space:nowrap;}
+.site-header .nav-links > li > a:hover,.site-header .nav-links > li > a:focus-visible,.site-header .nav-links > li > a.current,.site-header .nav-links > li.parent-current > a {background:#eee7da;color:var(--wine);}
+.site-header .chevron {color:#9a7840;}
+@media(max-width:1150px){
+ .site-header .main-nav {flex-wrap:wrap;gap:0 16px;min-height:68px;padding:12px 18px;}
+ .site-header .menu-toggle {display:flex;align-items:center;gap:8px;width:auto;margin-left:auto;padding:10px 12px;background:transparent;border:1px solid var(--line);color:var(--wine-dark);font:600 1rem "Source Sans 3",sans-serif;cursor:pointer;}
+ .site-header .nav-links {display:none;flex:0 0 100%;min-height:0;flex-direction:column;align-items:stretch;margin-top:12px;}
+ .site-header .nav-links.is-open {display:flex;}
+ .site-header .nav-links > li {display:block;}
+ .site-header .nav-links > li > a {white-space:normal;padding:10px 12px;}
+ .site-header .submenu,.site-header .pontifical-submenu {display:block;position:static;width:auto;min-width:0;margin:0 0 0 12px;padding:0 0 0 10px;background:transparent;border:0;border-left:1px solid var(--line);box-shadow:none;}
+ .site-header .submenu a {color:var(--wine-dark);padding:8px 12px;}
+}
+@media(max-width:400px){.site-header .main-nav {padding:10px 12px;gap:0 8px;}.site-header .brand-name {font-size:1.45rem;}.site-header .brand-mark img {width:27px;height:33px;}.site-header .menu-toggle {padding:8px;}}
+
+/* Lisibilite et ressources liturgiques */
+#contenu {font-size:18px;line-height:1.75;color:#24211e;}
+#contenu :is(p,li,td,blockquote,dd) {font-size:18px;line-height:1.75;color:#24211e;font-weight:400;}
+#contenu :is(p,li,td,blockquote) font {font-family:"Source Sans 3",Georgia,sans-serif;font-size:inherit;color:inherit;}
+#contenu :is(h1,h2,h3,h4,h5) p {font:inherit;color:inherit;}
+#contenu .pontifical-page .jumbotron h4 {font:400 18px/1.75 "Source Sans 3",Georgia,sans-serif;color:#24211e;}
+#contenu .resource-section {margin:28px 0;padding:24px;border:1px solid var(--line);background:var(--paper-light);}
+#contenu .resource-section h2 {margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+#contenu .resource-grid {display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 2fr);gap:28px;align-items:center;}
+#contenu .resource-grid.reverse {grid-template-columns:minmax(0,2fr) minmax(0,1fr);}
+#contenu .resource-grid.triple {grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);}
+#contenu .resource-grid img {display:block;width:auto;height:auto;max-width:100%;max-height:320px;margin:auto;object-fit:contain;}
+#contenu .resource-grid p {text-align:left;margin-bottom:12px;}
+@media(max-width:760px){#contenu .resource-grid,#contenu .resource-grid.reverse,#contenu .resource-grid.triple {grid-template-columns:1fr;}#contenu .resource-section {padding:16px;}}
+
+.map-explanation,.map-explanation p,.map-explanation li,.map-explanation a{color:#000!important}.map-explanation a{text-decoration:underline}.hub-grid{display:grid;gap:24px;margin:32px auto 48px;max-width:950px}.hub-formation{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-liturgie{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-card{display:block;background:var(--paper-light);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-align:center;text-decoration:none!important;transition:box-shadow .2s}.hub-card:hover,.hub-card:focus-visible{box-shadow:var(--shadow)}.hub-card img,.hub-card svg{display:block;width:100%;height:220px;object-fit:contain;background:#f1ebdf;padding:12px}.hub-card h2{margin:18px 8px;font-size:1.6rem;color:var(--wine-dark)}@media(max-width:700px){.hub-grid{grid-template-columns:1fr}.hub-card img,.hub-card svg{height:190px}}
+
+/* Ajustements de lisibilité et des cartes Formation */
+#contenu .map-explanation,#contenu .map-explanation p,#contenu .map-explanation li,#contenu .map-explanation a,#contenu .cate-intro{color:#000!important;font-weight:700!important;}
+.hub-formation .hub-card[href="instituts.html"] img,.hub-formation .hub-card[href="prieres.html"] img{padding:0;object-fit:cover;}
+.hub-formation .hub-card svg{background:var(--paper-light);}
+#contenu .resource-grid.triple img{width:100%;height:220px;max-width:220px;object-fit:contain;}
+
+/* Harmonisation finale */
+#contenu .map-explanation, #contenu .map-explanation :is(p,ul,li,a), #contenu .cate-intro {color:#000!important;font-weight:700!important;}
+.hub-formation .hub-card:is([href="instituts.html"],[href="prieres.html"]) img {width:100%;height:clamp(190px,25vw,280px);object-fit:cover;padding:0;object-position:center;}
+.hub-formation .hub-card svg,.hub-formation .hub-card img {height:clamp(190px,25vw,280px);background:var(--paper-light);box-sizing:border-box;}
+#contenu .gregorian-grid > div:first-child img,#contenu .gregorian-grid > div:last-child img {width:100%;max-width:180px;height:180px;object-fit:contain;margin:auto;}
+
+/* Centered contact footer and full-width website cards */
+.site-footer .footer-inner { justify-content:center; align-items:center; text-align:center; }
+.site-footer .footer-contact { text-align:center; margin-inline:auto; }
+#sites-internet .sites-grid { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; }
+#sites-internet .sites-grid .comp-card { width:100%; min-height:0; height:auto; box-sizing:border-box; }
+#sites-internet .sites-grid .comp-card p:last-child { margin-bottom:0; }
+
+/* Header: align brand with the left edge of the viewport. */
+.site-header .main-nav {max-width:none; margin:0; padding-left:8px;}
+.site-header .brand {margin-left:0;}
+@media(max-width:400px){.site-header .main-nav {padding-left:6px;}}
